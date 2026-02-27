@@ -1,0 +1,248 @@
+:root {
+  color-scheme: only light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #121735 0%, #1f2650 100%);
+  color: #f8fbff;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 0.85rem;
+  color: #c8d5ff;
+}
+
+.comingSoonButton {
+  display: block;
+  margin: 0 auto 1.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 71, 0.8);
+  background: linear-gradient(180deg, #ffe188 0%, #ffd147 100%);
+  color: #2c2200;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: default;
+}
+
+.carousel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.arrowButton {
+  height: 44px;
+  width: 44px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background: #ffd147;
+  color: #2c2200;
+}
+
+.characterRow {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  scroll-snap-type: x proximity;
+}
+
+.characterCard {
+  min-width: 160px;
+  border: 2px solid rgba(255, 209, 71, 0.18);
+  border-radius: 12px;
+  padding: 0.8rem;
+  cursor: pointer;
+  background: #2a3367;
+  color: #f8fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  scroll-snap-align: center;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 0 0 0 rgba(255, 209, 71, 0.35);
+}
+
+.characterCard.selected {
+  background: #3a4693;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 2px rgba(255, 209, 71, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .characterCard {
+    transition: none;
+  }
+}
+
+.characterName {
+  font-weight: 700;
+}
+
+.characterLevel {
+  color: #d5defe;
+  font-size: 0.9rem;
+}
+
+.statsBox {
+  background: rgba(8, 11, 32, 0.7);
+  border: 1px solid #44539f;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.statsBox h2 {
+  margin-top: 0;
+}
+
+.statsBox ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.riskPill {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.riskLow {
+  background: rgba(80, 207, 122, 0.25);
+  color: #8dffae;
+  border: 1px solid rgba(141, 255, 174, 0.45);
+}
+
+.riskMedium {
+  background: rgba(245, 193, 71, 0.25);
+  color: #ffe69f;
+  border: 1px solid rgba(255, 230, 159, 0.45);
+}
+
+.riskHigh {
+  background: rgba(255, 141, 94, 0.25);
+  color: #ffc3ad;
+  border: 1px solid rgba(255, 195, 173, 0.45);
+}
+
+.riskExtreme {
+  background: rgba(245, 84, 91, 0.25);
+  color: #ffb3b8;
+  border: 1px solid rgba(255, 179, 184, 0.45);
+}
+
+.riskUnknown {
+  background: rgba(177, 189, 236, 0.22);
+  color: #dfe7ff;
+  border: 1px solid rgba(223, 231, 255, 0.38);
+}
+
+.deathRiskGraph {
+  margin-top: 0.75rem;
+  width: min(420px, 100%);
+}
+
+.riskTrack {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(
+      to right,
+      #36b165 0%,
+      #36b165 30%,
+      #d8a63f 30%,
+      #d8a63f 70%,
+      #e07c52 70%,
+      #e07c52 90%,
+      #cc4b52 90%,
+      #cc4b52 100%
+    );
+}
+
+.riskThumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #10162d;
+  background: #f5f8ff;
+  box-shadow: 0 0 0 2px rgba(245, 248, 255, 0.2);
+  transform: translate(-50%, -50%);
+}
+
+.riskPips {
+  position: relative;
+  margin-top: 0.4rem;
+  height: 10px;
+}
+
+.riskPips span {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 10px;
+  background: rgba(222, 230, 255, 0.9);
+  transform: translateX(-50%);
+}
+
+.riskLabels {
+  position: relative;
+  margin-top: 0.15rem;
+  height: 16px;
+  font-size: 0.73rem;
+  color: #ced8ff;
+}
+
+.riskLabels span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .characterCard {
+    min-width: 130px;
+  }
+
+  .deathRiskGraph {
+    width: 100%;
+  }
+}
